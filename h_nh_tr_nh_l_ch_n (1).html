@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hành Trình Lá Chắn Đỏ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      background-color: #FFFDF7;
+      background-image: radial-gradient(#DBEAFE 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+      color: #1E293B;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+    .btn-coral {
+      background: #FF6B6B;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #D94848;
+    }
+    .btn-coral:active:not(:disabled) { box-shadow: 0 1px 0 #D94848; }
+    .btn-teal {
+      background: #14B8A6;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #0F766E;
+    }
+    .btn-teal:active:not(:disabled) { box-shadow: 0 1px 0 #0F766E; }
+    .btn-sky {
+      background: #38BDF8;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #0284C7;
+    }
+    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 #0284C7; }
+    .btn-sun {
+      background: #FBBF24;
+      color: #451A03;
+      box-shadow: 0 5px 0 #D97706;
+    }
+    .btn-sun:active:not(:disabled) { box-shadow: 0 1px 0 #D97706; }
+    .btn-purple {
+      background: #A78BFA;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #7C3AED;
+    }
+    .btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 #7C3AED; }
+    .btn-white {
+      background: #FFFFFF;
+      color: #334155;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 4px 0 #CBD5E1;
+    }
+    .btn-white:active:not(:disabled) { box-shadow: 0 1px 0 #CBD5E1; }
+    .card-pop {
+      background: #FFFFFF;
+      border: 3px solid #E2E8F0;
+      box-shadow: 0 8px 0 #E2E8F0;
+      border-radius: 1.75rem;
+    }
+    .screen-enter {
+      animation: popIn 0.25s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .flip-cell {
+      animation: flipIn 0.35s ease;
+    }
+    @keyframes flipIn {
+      0% { transform: rotateX(90deg); opacity: 0.3; }
+      100% { transform: rotateX(0deg); opacity: 1; }
+    }
+    .cw-grid {
+      display: grid;
+      grid-template-columns: 2.1rem repeat(13, 1.9rem);
+      gap: 0.22rem;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .cw-grid {
+        grid-template-columns: 2.4rem repeat(13, 2.55rem);
+        gap: 0.32rem;
+      }
+    }
+    .cw-box {
+      width: 1.9rem;
+      height: 2rem;
+      border-radius: 0.55rem;
+      border: 2.5px solid #CBD5E1;
+      background: #F8FAFC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #0F172A;
+      user-select: none;
+    }
+    @media (min-width: 640px) {
+      .cw-box {
+        width: 2.55rem;
+        height: 2.6rem;
+        font-size: 1.15rem;
+        border-radius: 0.65rem;
+        border-width: 3px;
+      }
+    }
+    .cw-empty {
+      width: 1.9rem;
+      height: 2rem;
+    }
+    @media (min-width: 640px) {
+      .cw-empty {
+        width: 2.55rem;
+        height: 2.6rem;
+      }
+    }
+    .cw-active-row {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+    }
+    .cw-revealed {
+      background: #CCFBF1;
+      border-color: #14B8A6;
+      color: #0F766E;
+    }
+    .cw-key {
+      background: #FEE2E2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .cw-key-revealed {
+      background: linear-gradient(135deg, #FBBF24, #F97316);
+      border-color: #DC2626;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #B91C1C;
+    }
+    .seat-cell {
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .seat-rolling {
+      transform: scale(1.08);
+      background: #FEF08A !important;
+      border-color: #F59E0B !important;
+      color: #78350F !important;
+      z-index: 2;
+    }
+    .seat-picked-blue {
+      transform: scale(1.1);
+      background: #0284C7 !important;
+      border-color: #0369A1 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 0 #075985;
+    }
+    .seat-picked-red {
+      transform: scale(1.1);
+      background: #E11D48 !important;
+      border-color: #BE123C !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 0 #9F1239;
+    }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+  <canvas id="confetti-canvas"></canvas>
+
+  <header id="topBar" class="hidden w-full max-w-5xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4">
+    <div class="bg-white border-2 border-slate-200 rounded-3xl px-3 sm:px-4 py-2.5 sm:py-3 shadow-sm space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button onclick="goHome()" class="btn-3d btn-white rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shrink-0">
+          <span>🏠</span><span class="hidden sm:inline">Menu</span>
+        </button>
+
+        <div class="text-center min-w-0 flex-1">
+          <div class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-500 leading-none">Hành Trình Lá Chắn Đỏ</div>
+          <div id="roundTitle" class="text-sm sm:text-lg font-black text-slate-800 truncate mt-0.5">Vòng 1</div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center rounded-2xl border-2 border-sky-400 bg-sky-100 px-1 py-1 gap-1" id="team1Wrap">
+            <button onclick="adjustScore(1, -5)" class="w-6 h-6 rounded-xl bg-white text-sky-700 font-black text-xs leading-none hover:bg-sky-50">-</button>
+            <button onclick="selectTeam(1)" class="px-1.5 text-xs sm:text-sm font-black text-sky-800 flex items-center gap-1">
+              <span>🔵</span><span class="hidden md:inline">Xanh:</span><span id="scoreBlue">0</span>
+            </button>
+            <button onclick="adjustScore(1, 5)" class="w-6 h-6 rounded-xl bg-sky-500 text-white font-black text-xs leading-none hover:bg-sky-600">+</button>
+          </div>
+
+          <div class="flex items-center rounded-2xl border-2 border-slate-200 bg-slate-50 px-1 py-1 gap-1" id="team2Wrap">
+            <button onclick="adjustScore(2, -5)" class="w-6 h-6 rounded-xl bg-white text-rose-700 font-black text-xs leading-none hover:bg-rose-50">-</button>
+            <button onclick="selectTeam(2)" class="px-1.5 text-xs sm:text-sm font-black text-rose-800 flex items-center gap-1">
+              <span>🔴</span><span class="hidden md:inline">Đỏ:</span><span id="scoreRed">0</span>
+            </button>
+            <button onclick="adjustScore(2, 5)" class="w-6 h-6 rounded-xl bg-rose-500 text-white font-black text-xs leading-none hover:bg-rose-600">+</button>
+          </div>
+
+          <div class="bg-amber-100 border-2 border-amber-300 text-amber-900 rounded-2xl px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-black flex items-center gap-1">
+            <span>⏱️</span><span id="timerDisplay">30</span>
+          </div>
+          <button id="timerToggleBtn" onclick="toggleTimer()" class="btn-3d btn-white rounded-2xl px-2.5 py-1.5 text-xs sm:text-sm font-extrabold">⏸️</button>
+          <button id="soundBtnTop" onclick="toggleSound()" class="btn-3d btn-white rounded-2xl px-2.5 py-1.5 text-xs sm:text-sm font-extrabold">🔊</button>
+        </div>
+      </div>
+
+      <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-rose-400 rounded-full transition-all duration-300" style="width: 15%"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-5 flex flex-col justify-center">
+    <section id="screen-home" class="screen-enter space-y-6 text-center">
+      <div class="flex justify-end">
+        <button id="soundBtnHome" onclick="toggleSound()" class="btn-3d btn-white rounded-2xl px-4 py-2 text-sm font-extrabold">🔊</button>
+      </div>
+
+      <div class="card-pop p-8 sm:p-10 space-y-6 bg-gradient-to-b from-white to-rose-50/70">
+        <div class="w-24 h-24 mx-auto rounded-3xl bg-rose-100 border-4 border-rose-200 flex items-center justify-center text-6xl shadow-inner">
+          🎗️
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black text-rose-500 tracking-tight">Hành Trình Lá Chắn Đỏ</h1>
+        <div>
+          <button onclick="startRound(1)" class="btn-3d btn-coral rounded-3xl px-10 py-4 text-xl sm:text-2xl font-black">
+            Bắt đầu chơi 🚀
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <button onclick="startRound(1)" class="btn-3d btn-coral rounded-3xl p-4 text-center space-y-1">
+          <div class="text-3xl">🧩</div>
+          <div class="font-black text-base">Vòng 1</div>
+        </button>
+        <button onclick="startRound(2)" class="btn-3d btn-sky rounded-3xl p-4 text-center space-y-1">
+          <div class="text-3xl">🔤</div>
+          <div class="font-black text-base">Vòng 2</div>
+        </button>
+        <button onclick="startRound(3)" class="btn-3d btn-teal rounded-3xl p-4 text-center space-y-1">
+          <div class="text-3xl">⚡</div>
+          <div class="font-black text-base">Vòng 3</div>
+        </button>
+        <button onclick="openRandomSeat()" class="btn-3d btn-sun rounded-3xl p-4 text-center space-y-1">
+          <div class="text-3xl">🎲</div>
+          <div class="font-black text-base">Random Chỗ Ngồi</div>
+        </button>
+      </div>
+    </section>
+
+    <section id="screen-r1" class="hidden screen-enter space-y-5">
+      <div class="card-pop p-5 sm:p-8 space-y-7">
+        <div class="flex items-center justify-between">
+          <span id="r1StepBadge" class="px-4 py-1.5 rounded-full bg-rose-100 text-rose-600 font-black text-sm">Câu 1 / 6</span>
+          <span class="text-xs sm:text-sm font-extrabold text-slate-400">+10 điểm / câu</span>
+        </div>
+
+        <div id="r1Visual" class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 py-6"></div>
+
+        <div id="r1QuizBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
+
+        <div id="r1Feedback" class="hidden rounded-2xl px-4 py-3.5 text-center font-black text-sm sm:text-base"></div>
+
+        <div class="flex justify-end">
+          <button id="r1NextBtn" onclick="nextR1()" class="btn-3d btn-sky rounded-2xl px-7 py-3 text-base font-black">Câu tiếp theo ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-r2" class="hidden screen-enter space-y-5">
+      <div class="card-pop p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm sm:text-base font-extrabold text-slate-600">Chọn từng hàng để giải</div>
+          <button onclick="openKeyModal()" class="btn-3d btn-coral rounded-2xl px-4 py-2 text-xs sm:text-sm font-black">🔑 Đoán Từ Khóa Dọc</button>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <div class="min-w-max mx-auto space-y-1.5" id="cwBoard"></div>
+        </div>
+
+        <div class="rounded-3xl bg-sky-50 border-2 border-sky-200 p-4 sm:p-5 space-y-3 text-center">
+          <div class="flex items-center justify-center gap-2">
+            <span id="cwRowLabel" class="px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-black">Hàng 1</span>
+            <span id="cwLenLabel" class="text-xs font-extrabold text-sky-700"></span>
+          </div>
+          <p id="cwClueText" class="text-base sm:text-lg font-extrabold text-slate-800"></p>
+          <div class="max-w-md mx-auto flex flex-col sm:flex-row gap-2.5 pt-1">
+            <input id="cwInput" type="text" placeholder="Nhập đáp án hàng này..." class="flex-1 px-4 py-3 rounded-2xl border-2 border-sky-200 bg-white focus:border-sky-500 focus:outline-none text-center font-extrabold text-slate-800" />
+            <button onclick="checkCW()" class="btn-3d btn-teal rounded-2xl px-5 py-3 text-sm font-black shrink-0">Kiểm tra</button>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <button onclick="revealCWRow()" class="btn-3d btn-sun rounded-2xl px-5 py-2.5 text-sm font-black">🔓 Mở hàng này</button>
+          </div>
+          <div id="cwFeedback" class="hidden font-black text-sm pt-1"></div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="startRound(3)" class="btn-3d btn-coral rounded-2xl px-7 py-3 text-base font-black">Sang Vòng 3 ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-r3" class="hidden screen-enter space-y-5">
+      <div class="card-pop p-5 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between">
+          <span id="r3StepBadge" class="px-4 py-1.5 rounded-full bg-teal-100 text-teal-700 font-black text-sm">Câu 1 / 10</span>
+          <span class="text-sm font-extrabold text-slate-400">+10 điểm / câu</span>
+        </div>
+
+        <h2 id="r3Question" class="text-xl sm:text-3xl font-black text-slate-800 text-center leading-snug py-2"></h2>
+
+        <div id="r3Options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
+
+        <div id="r3Feedback" class="hidden rounded-2xl px-5 py-3.5 text-center font-extrabold text-sm sm:text-base"></div>
+
+        <div class="flex justify-end">
+          <button id="r3NextBtn" onclick="nextR3()" class="hidden btn-3d btn-sky rounded-2xl px-7 py-3 text-base font-black">Câu tiếp theo ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-seat" class="hidden screen-enter space-y-5">
+      <div class="card-pop p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-xl sm:text-2xl font-black text-slate-800">Random Chỗ Ngồi</h2>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="loserAutoBtn" onclick="setLoserMode('auto')" class="btn-3d btn-sun rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-black">Tự động</button>
+            <button id="loserTeam1Btn" onclick="setLoserMode(1)" class="btn-3d btn-white rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-black">🔵 Đội A</button>
+            <button id="loserTeam2Btn" onclick="setLoserMode(2)" class="btn-3d btn-white rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-black">🔴 Đội B</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div id="side1Card" class="rounded-3xl border-3 border-sky-300 bg-sky-50/70 p-3 sm:p-4 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <span class="font-black text-sky-900 text-sm sm:text-base">🔵 Đội A</span>
+              <span id="side1Badge" class="px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-900 text-xs font-black">0đ</span>
+            </div>
+            <div id="seatGrid1" class="space-y-1.5"></div>
+          </div>
+
+          <div id="side2Card" class="rounded-3xl border-3 border-rose-300 bg-rose-50/70 p-3 sm:p-4 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <span class="font-black text-rose-900 text-sm sm:text-base">🔴 Đội B</span>
+              <span id="side2Badge" class="px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900 text-xs font-black">0đ</span>
+            </div>
+            <div id="seatGrid2" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="randomSeatBtn" onclick="spinRandomSeat()" class="btn-3d btn-coral rounded-3xl px-8 py-3.5 text-base sm:text-lg font-black">
+            🎲 Random
+          </button>
+          <button onclick="finishGame()" class="btn-3d btn-teal rounded-2xl px-6 py-3 text-sm sm:text-base font-black">
+            Tổng kết 🏆
+          </button>
+        </div>
+
+        <div id="pickedSeatResult" class="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-center">
+          <div id="pickedSeatLabel" class="text-xl sm:text-2xl font-black text-slate-800">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-end" class="hidden screen-enter text-center">
+      <div class="card-pop p-8 sm:p-12 space-y-6 bg-gradient-to-b from-white to-amber-50/70">
+        <div class="text-7xl">🏆</div>
+        <div class="space-y-2">
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-800">Hoàn thành cả 4 vòng!</h2>
+          <p id="winnerText" class="text-base sm:text-lg font-extrabold text-rose-500">Chúc mừng hai đội đã hoàn thành xuất sắc!</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4">
+          <div class="inline-flex items-center gap-3 bg-sky-100 border-4 border-sky-300 rounded-3xl px-7 py-4">
+            <span class="text-3xl">🔵</span>
+            <div class="text-left">
+              <div class="text-xs font-extrabold uppercase text-sky-700">Đội Xanh</div>
+              <div id="finalScoreBlue" class="text-4xl font-black text-sky-900 leading-none">0</div>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-3 bg-rose-100 border-4 border-rose-300 rounded-3xl px-7 py-4">
+            <span class="text-3xl">🔴</span>
+            <div class="text-left">
+              <div class="text-xs font-extrabold uppercase text-rose-700">Đội Đỏ</div>
+              <div id="finalScoreRed" class="text-4xl font-black text-rose-900 leading-none">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="resetAllGame()" class="btn-3d btn-coral rounded-3xl px-8 py-4 text-lg font-black">Chơi lại từ đầu 🔄</button>
+          <button onclick="goHome()" class="btn-3d btn-white rounded-3xl px-8 py-4 text-lg font-black">Về menu chính</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="keyModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="card-pop w-full max-w-md p-6 space-y-4 text-center bg-white">
+      <div class="text-4xl">🔑</div>
+      <h3 class="text-2xl font-black text-slate-800">Đoán Từ Khóa Dọc</h3>
+      <input id="keyInput" type="text" placeholder="Nhập từ khóa dọc..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-rose-400 focus:outline-none text-center text-lg font-black uppercase text-slate-800" />
+      <div id="keyFeedback" class="hidden font-black text-sm"></div>
+      <div class="flex flex-wrap justify-center gap-2 pt-1">
+        <button onclick="checkKeyword()" class="btn-3d btn-coral rounded-2xl px-6 py-2.5 text-sm font-black">Kiểm tra (+30đ)</button>
+        <button onclick="revealKeyword()" class="btn-3d btn-sun rounded-2xl px-5 py-2.5 text-sm font-black">Hiện đáp án</button>
+        <button onclick="closeKeyModal()" class="btn-3d btn-white rounded-2xl px-5 py-2.5 text-sm font-black">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY_COL = 4;
+    const TOTAL_COLS = 13;
+
+    const state = {
+      scores: { 1: 0, 2: 0 },
+      activeTeam: 1,
+      sound: true,
+      timerVal: 30,
+      timerRunning: false,
+      timerId: null,
+      r1Idx: 0,
+      r1Answered: false,
+      cwActive: 0,
+      cwSolved: {},
+      cwKeySolved: false,
+      r3Idx: 0,
+      r3Answered: false,
+      loserMode: 'auto',
+      pickedSeat: null,
+      seatSpinning: false
+    };
+
+    const SEAT_ROWS = 6;
+    const SEAT_COLS = 4;
+
+    const r1Data = [
+      {
+        parts: ['🚫', '+', '👉👥'],
+        options: ['Không kỳ thị', 'Không lây truyền', 'Không tiếp xúc', 'Không chia sẻ'],
+        correct: 0
+      },
+      {
+        parts: ['🩸', '+', '🧪', '+', '⏱️'],
+        options: ['Truyền máu', 'Xét nghiệm máu', 'Giai đoạn cửa sổ', 'Hiến máu'],
+        correct: 1
+      },
+      {
+        parts: ['🤰', '+', '👶', '+', '🛡️'],
+        options: ['Chăm sóc trẻ em', 'Dinh dưỡng thai kỳ', 'Dự phòng lây truyền mẹ con', 'Tiêm chủng mở rộng'],
+        correct: 2
+      },
+      {
+        parts: ['💊', '+', '⏰', '+', '📅'],
+        options: ['Khám sức khỏe', 'Mua thuốc tự do', 'Nghỉ ngơi tại nhà', 'Uống thuốc đúng giờ'],
+        correct: 3
+      },
+      {
+        parts: ['💉', '+', '🚫', '+', '🤝'],
+        options: ['Không dùng chung kim tiêm', 'Sợ kim tiêm', 'Bắt tay thân thiện', 'Tiêm phòng cúm'],
+        correct: 0
+      },
+      {
+        parts: ['🛡️', '+', '🤝', '+', '❤️'],
+        options: ['Sống lành mạnh', 'Khiên bảo vệ cộng đồng', 'Cấp cứu y tế', 'Tư vấn tâm lý'],
+        correct: 1
+      }
+    ];
+
+    const cwData = [
+      { word: 'LAYTRUYEN', display: 'LÂY TRUYỀN', offset: 4, clue: 'Quá trình virus đi từ người nhiễm sang người chưa nhiễm.' },
+      { word: 'ANTOAN', display: 'AN TOÀN', offset: 4, clue: 'Tình trạng được bảo vệ khỏi nguy cơ lây nhiễm.' },
+      { word: 'CHIASE', display: 'CHIA SẺ', offset: 4, clue: 'Hành động đồng cảm, giúp đỡ người sống chung với HIV.' },
+      { word: 'HIV', display: 'HIV', offset: 4, clue: 'Tên viết tắt của loại virus gây suy giảm miễn dịch ở người.' },
+      { word: 'ARV', display: 'ARV', offset: 4, clue: 'Tên loại thuốc kháng virus dùng hằng ngày để ức chế HIV.' },
+      { word: 'XETNGHIEM', display: 'XÉT NGHIỆM', offset: 1, clue: 'Cách duy nhất để biết chính xác một người có nhiễm HIV hay không.' }
+    ];
+
+    const r3Data = [
+      { q: 'HIV lây truyền qua mấy con đường chính?', options: ['2 con đường', '3 con đường (máu, tình dục, mẹ sang con)', '4 con đường', '5 con đường'], correct: 1, explain: 'Có 3 đường chính: đường máu, tình dục không an toàn và từ mẹ sang con.' },
+      { q: 'Hành động nào sau đây KHÔNG làm lây truyền HIV?', options: ['Dùng chung kim tiêm', 'Quan hệ tình dục không an toàn', 'Muỗi đốt, bắt tay, ôm, ăn chung', 'Truyền máu chưa sàng lọc'], correct: 2, explain: 'HIV không lây qua muỗi đốt, bắt tay, ôm hay ăn uống chung.' },
+      { q: 'PrEP là gì?', options: ['Vắc-xin phòng HIV vĩnh viễn', 'Thuốc dự phòng trước phơi nhiễm HIV', 'Dụng cụ xét nghiệm nhanh', 'Thuốc giảm đau thông thường'], correct: 1, explain: 'PrEP là thuốc uống dự phòng trước phơi nhiễm HIV dành cho người có nguy cơ.' },
+      { q: 'PEP cần được bắt đầu càng sớm càng tốt và tối đa trong vòng bao lâu sau phơi nhiễm?', options: ['12 giờ', '24 giờ', '72 giờ', '7 ngày'], correct: 2, explain: 'PEP hiệu quả nhất khi dùng càng sớm và phải bắt đầu trong vòng 72 giờ.' },
+      { q: 'Thông điệp K = K nghĩa là gì?', options: ['Không phát hiện = Không lây truyền qua đường tình dục', 'Khỏe mạnh = Không cần khám', 'Không nói = Không ai biết', 'Kiêng ăn = Khỏi bệnh'], correct: 0, explain: 'Người điều trị ARV đạt tải lượng virus dưới ngưỡng phát hiện sẽ không lây qua đường tình dục.' },
+      { q: 'Cách duy nhất để biết chính xác mình có nhiễm HIV hay không là gì?', options: ['Nhìn vẻ bề ngoài', 'Đo huyết áp', 'Hỏi bạn bè xung quanh', 'Xét nghiệm HIV định kỳ tại cơ sở y tế'], correct: 3, explain: 'Chỉ xét nghiệm HIV mới cho kết quả chính xác.' },
+      { q: 'Thái độ đúng đắn đối với người sống chung với HIV là gì?', options: ['Xa lánh và cô lập', 'Chế giễu trên mạng', 'Tôn trọng, cảm thông, không kỳ thị', 'Bàn tán sau lưng'], correct: 2, explain: 'Không kỳ thị giúp người bệnh tự tin điều trị và hòa nhập cộng đồng.' },
+      { q: 'Giai đoạn cửa sổ là gì?', options: ['Khoảng thời gian chưa tạo đủ kháng thể để xét nghiệm kháng thể phát hiện', 'Giai đoạn đã khỏi bệnh', 'Giai đoạn truyền máu', 'Giai đoạn tiêm phòng'], correct: 0, explain: 'Trong giai đoạn cửa sổ, xét nghiệm kháng thể có thể cho kết quả âm tính giả.' },
+      { q: 'Biện pháp nào giúp giảm hiệu quả nguy cơ lây nhiễm HIV qua đường tình dục?', options: ['Uống nước cam', 'Sử dụng bao cao su đúng cách', 'Tập thể dục mỗi ngày', 'Rửa tay bằng xà phòng'], correct: 1, explain: 'Bao cao su là rào cản vật lý hiệu quả phòng HIV và các bệnh lây qua đường tình dục.' },
+      { q: 'Điều trị ARV sớm mang lại lợi ích gì?', options: ['Giúp ức chế virus, sống khỏe và giảm lây truyền', 'Không có tác dụng gì', 'Chỉ dùng cho người cao tuổi', 'Làm bệnh nặng hơn'], correct: 0, explain: 'Điều trị ARV sớm giúp bảo vệ hệ miễn dịch và hướng tới mục tiêu K = K.' }
+    ];
+
+    const r4Data = [
+      { emoji: '🏫', text: 'Có bạn mới chuyển đến lớp, mọi người đồn bạn ấy nhiễm HIV nên rủ nhau xa lánh. Em làm gì?', answer: 'Chủ động hòa đồng, nhắc các bạn HIV không lây qua tiếp xúc thông thường và bảo vệ bạn trước lời đồn kỳ thị.' },
+      { emoji: '🩹', text: 'Khi dọn vệ sinh sân trường, bạn cùng nhóm lỡ giẫm phải kim tiêm cũ. Em làm gì?', answer: 'Rửa sạch vết thương dưới vòi nước với xà phòng, không nặn máu mạnh, không nhặt kim bằng tay không và báo ngay thầy cô/y tế.' },
+      { emoji: '📱', text: 'Một bạn chia sẻ trên mạng thông tin sai rằng "đi bơi chung là bị lây HIV". Em làm gì?', answer: 'Góp ý lịch sự, gửi nguồn thông tin y khoa đúng rằng bơi chung không làm lây nhiễm HIV.' },
+      { emoji: '🤝', text: 'Bạn thân tâm sự lo lắng vì có hành vi nguy cơ nhưng ngại đi xét nghiệm. Em khuyên bạn thế nào?', answer: 'Giữ bí mật cho bạn, động viên bạn đi xét nghiệm sớm tại cơ sở y tế uy tín để yên tâm và được hỗ trợ kịp thời.' },
+      { emoji: '💬', text: 'Thấy bạn học cười cợt, đặt biệt danh ác ý liên quan đến HIV để trêu chọc người khác. Em làm gì?', answer: 'Lên tiếng nhắc bạn ngừng trêu chọc vì đó là hành vi kỳ thị, gây tổn thương và thiếu tôn trọng.' }
+    ];
+
+    let audioCtx = null;
+    function playTone(kind) {
+      if (!state.sound) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      const now = audioCtx.currentTime;
+      const makeNote = (freq, start, dur, type = 'triangle', vol = 0.09) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(vol, now + start);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur);
+      };
+      if (kind === 'click') makeNote(520, 0, 0.07, 'sine', 0.06);
+      else if (kind === 'ok') { makeNote(523, 0, 0.12); makeNote(659, 0.09, 0.13); makeNote(784, 0.18, 0.22); }
+      else if (kind === 'no') { makeNote(260, 0, 0.14, 'sawtooth', 0.05); makeNote(200, 0.12, 0.18, 'sawtooth', 0.05); }
+      else if (kind === 'win') { makeNote(523, 0, 0.14); makeNote(659, 0.1, 0.14); makeNote(784, 0.2, 0.14); makeNote(1046, 0.3, 0.35); }
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      document.getElementById('soundBtnTop').textContent = state.sound ? '🔊' : '🔇';
+      document.getElementById('soundBtnHome').textContent = state.sound ? '🔊' : '🔇';
+      if (state.sound) playTone('click');
+    }
+
+    function norm(s) {
+      return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+    }
+
+    function selectTeam(team) {
+      state.activeTeam = team;
+      playTone('click');
+      const w1 = document.getElementById('team1Wrap');
+      const w2 = document.getElementById('team2Wrap');
+      if (team === 1) {
+        w1.className = 'flex items-center rounded-2xl border-2 border-sky-400 bg-sky-100 px-1 py-1 gap-1';
+        w2.className = 'flex items-center rounded-2xl border-2 border-slate-200 bg-slate-50 px-1 py-1 gap-1';
+      } else {
+        w2.className = 'flex items-center rounded-2xl border-2 border-rose-400 bg-rose-100 px-1 py-1 gap-1';
+        w1.className = 'flex items-center rounded-2xl border-2 border-slate-200 bg-slate-50 px-1 py-1 gap-1';
+      }
+    }
+
+    function adjustScore(team, delta) {
+      state.scores[team] = Math.max(0, state.scores[team] + delta);
+      document.getElementById('scoreBlue').textContent = state.scores[1];
+      document.getElementById('scoreRed').textContent = state.scores[2];
+      updateSeatHeader();
+      playTone('click');
+    }
+
+    function addScore(points, team = state.activeTeam) {
+      state.scores[team] += points;
+      document.getElementById('scoreBlue').textContent = state.scores[1];
+      document.getElementById('scoreRed').textContent = state.scores[2];
+      updateSeatHeader();
+    }
+
+    function addScore(points, team = state.activeTeam) {
+      state.scores[team] += points;
+      document.getElementById('scoreBlue').textContent = state.scores[1];
+      document.getElementById('scoreRed').textContent = state.scores[2];
+    }
+
+    function resetTimer(sec = 30) {
+      clearInterval(state.timerId);
+      state.timerVal = sec;
+      state.timerRunning = true;
+      document.getElementById('timerDisplay').textContent = sec;
+      document.getElementById('timerToggleBtn').textContent = '⏸️';
+      state.timerId = setInterval(() => {
+        if (!state.timerRunning) return;
+        state.timerVal--;
+        document.getElementById('timerDisplay').textContent = Math.max(0, state.timerVal);
+        if (state.timerVal <= 0) {
+          clearInterval(state.timerId);
+          state.timerRunning = false;
+          document.getElementById('timerToggleBtn').textContent = '▶️';
+          playTone('no');
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      playTone('click');
+      if (state.timerVal <= 0) { resetTimer(30); return; }
+      state.timerRunning = !state.timerRunning;
+      document.getElementById('timerToggleBtn').textContent = state.timerRunning ? '⏸️' : '▶️';
+    }
+
+    function setProgress(pct) {
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('topBar').classList.toggle('hidden', id === 'screen-home' || id === 'screen-end');
+      if (id === 'screen-home' || id === 'screen-end' || id === 'screen-seat') clearInterval(state.timerId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      playTone('click');
+      showScreen('screen-home');
+    }
+
+    function startRound(num) {
+      playTone('click');
+      const titles = {
+        1: 'Vòng 1: Đuổi hình bắt chữ',
+        2: 'Vòng 2: Ô chữ bí mật',
+        3: 'Vòng 3: Trắc nghiệm nhanh'
+      };
+      document.getElementById('roundTitle').textContent = titles[num];
+      if (num === 1) { state.r1Idx = 0; renderR1(); showScreen('screen-r1'); }
+      if (num === 2) { renderCW(); selectCW(state.cwActive); setProgress(45); showScreen('screen-r2'); resetTimer(45); }
+      if (num === 3) { state.r3Idx = 0; renderR3(); showScreen('screen-r3'); }
+    }
+
+    function openRandomSeat() {
+      playTone('click');
+      document.getElementById('roundTitle').textContent = 'Vòng 4: Random Chỗ Ngồi';
+      setProgress(100);
+      renderSeatGrids();
+      updateSeatHeader();
+      showScreen('screen-seat');
+    }
+
+    function goHome() {
+      playTone('click');
+      showScreen('screen-home');
+    }
+
+    function startRound(num) {
+      playTone('click');
+      const titles = {
+        1: 'Vòng 1: Đuổi hình bắt chữ',
+        2: 'Vòng 2: Ô chữ bí mật',
+        3: 'Vòng 3: Trắc nghiệm nhanh',
+        4: 'Vòng 4: Tình huống cộng đồng'
+      };
+      document.getElementById('roundTitle').textContent = titles[num];
+      if (num === 1) { state.r1Idx = 0; renderR1(); showScreen('screen-r1'); }
+      if (num === 2) { renderCW(); selectCW(state.cwActive); setProgress(45); showScreen('screen-r2'); resetTimer(45); }
+      if (num === 3) { state.r3Idx = 0; renderR3(); showScreen('screen-r3'); }
+      if (num === 4) { state.r4Idx = 0; renderR4(); showScreen('screen-r4'); }
+    }
+
+    function renderR1() {
+      state.r1Answered = false;
+      const item = r1Data[state.r1Idx];
+      document.getElementById('r1StepBadge').textContent = `Câu ${state.r1Idx + 1} / ${r1Data.length}`;
+      setProgress(Math.round(((state.r1Idx + 1) / r1Data.length) * 25));
+      resetTimer(30);
+
+      document.getElementById('r1Visual').innerHTML = item.parts.map(p => {
+        if (p === '+' || p === '=') {
+          return `<div class="text-4xl sm:text-5xl font-black text-slate-400 px-1 select-none">${p}</div>`;
+        }
+        return `
+          <div class="border-4 border-rose-200 bg-rose-50/70 rounded-3xl px-5 py-4 sm:px-7 sm:py-5 flex items-center justify-center shadow-sm">
+            <div class="text-5xl sm:text-7xl leading-none select-none tracking-tight">${p}</div>
+          </div>
+        `;
+      }).join('');
+
+      const colors = ['btn-coral', 'btn-sky', 'btn-sun', 'btn-teal'];
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('r1QuizBox').innerHTML = item.options.map((opt, idx) => `
+        <button id="r1Opt-${idx}" onclick="pickR1(${idx})" class="btn-3d ${colors[idx]} rounded-3xl p-4 sm:p-5 text-left font-extrabold text-base sm:text-lg flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-white/30 flex items-center justify-center font-black shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('r1Feedback').classList.add('hidden');
+      document.getElementById('r1NextBtn').textContent = state.r1Idx < r1Data.length - 1 ? 'Câu tiếp theo ➜' : 'Sang Vòng 2 ➜';
+    }
+
+    function pickR1(idx) {
+      if (state.r1Answered) return;
+      state.r1Answered = true;
+      const item = r1Data[state.r1Idx];
+      const ok = idx === item.correct;
+      item.options.forEach((_, i) => {
+        const b = document.getElementById(`r1Opt-${i}`);
+        b.disabled = true;
+        if (i !== item.correct && i !== idx) b.style.opacity = '0.45';
+      });
+      const fb = document.getElementById('r1Feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        playTone('ok');
+        addScore(10);
+        fb.className = 'rounded-2xl px-4 py-3.5 text-center font-black text-sm sm:text-base bg-teal-100 text-teal-800 border-2 border-teal-300';
+        fb.textContent = `Chính xác! ${item.options[item.correct]} (+10đ Đội ${state.activeTeam === 1 ? 'Xanh' : 'Đỏ'})`;
+      } else {
+        playTone('no');
+        fb.className = 'rounded-2xl px-4 py-3.5 text-center font-black text-sm sm:text-base bg-rose-100 text-rose-700 border-2 border-rose-300';
+        fb.textContent = `Chưa đúng! Đáp án đúng là: ${item.options[item.correct]}`;
+      }
+    }
+
+    function nextR1() {
+      if (state.r1Idx < r1Data.length - 1) { playTone('click'); state.r1Idx++; renderR1(); }
+      else { launchConfetti(); startRound(2); }
+    }
+
+    function renderCW() {
+      const solvedCount = Object.keys(state.cwSolved).length;
+      setProgress(25 + Math.round((solvedCount / cwData.length) * 25));
+      document.getElementById('cwBoard').innerHTML = cwData.map((row, rIdx) => {
+        const solved = !!state.cwSolved[rIdx];
+        const active = state.cwActive === rIdx;
+        let cells = '';
+        for (let c = 0; c < TOTAL_COLS; c++) {
+          const charIdx = c - row.offset;
+          const isKey = c === KEY_COL;
+          if (charIdx >= 0 && charIdx < row.word.length) {
+            const ch = row.word[charIdx];
+            const showChar = solved || (state.cwKeySolved && isKey);
+            let cls = 'cw-box ';
+            if (isKey) cls += showChar ? 'cw-key-revealed flip-cell' : 'cw-key';
+            else if (solved) cls += 'cw-revealed flip-cell';
+            else if (active) cls += 'cw-active-row';
+            cells += `<span class="${cls}">${showChar ? ch : ''}</span>`;
+          } else {
+            cells += `<span class="cw-empty"></span>`;
+          }
+        }
+        return `
+          <div onclick="selectCW(${rIdx})" class="cw-grid cursor-pointer rounded-xl py-0.5 transition ${active ? 'bg-amber-50/80' : 'hover:bg-slate-50'}">
+            <span class="w-8 h-8 rounded-xl font-black text-sm flex items-center justify-center shrink-0 ${solved ? 'bg-teal-500 text-white' : (active ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-700')}">${rIdx + 1}</span>
+            ${cells}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCW(idx) {
+      state.cwActive = idx;
+      renderCW();
+      const row = cwData[idx];
+      const solved = !!state.cwSolved[idx];
+      document.getElementById('cwRowLabel').textContent = `Hàng ${idx + 1}`;
+      document.getElementById('cwLenLabel').textContent = solved ? `${row.word.length} chữ cái` : '';
+      document.getElementById('cwClueText').textContent = row.clue;
+      document.getElementById('cwInput').value = '';
+      document.getElementById('cwFeedback').classList.add('hidden');
+    }
+
+    function checkCW() {
+      const row = cwData[state.cwActive];
+      const val = document.getElementById('cwInput').value.trim();
+      const fb = document.getElementById('cwFeedback');
+      if (!val) return;
+      fb.classList.remove('hidden');
+      if (norm(val) === norm(row.word)) {
+        playTone('ok');
+        if (!state.cwSolved[state.cwActive]) { state.cwSolved[state.cwActive] = true; addScore(15); }
+        document.getElementById('cwLenLabel').textContent = `${row.word.length} chữ cái`;
+        document.getElementById('cwClueText').textContent = row.clue;
+        renderCW();
+        fb.className = 'font-black text-sm pt-1 text-teal-700';
+        fb.textContent = `Chính xác! ${row.display} (+15đ Đội ${state.activeTeam === 1 ? 'Xanh' : 'Đỏ'})`;
+      } else {
+        playTone('no');
+        fb.className = 'font-black text-sm pt-1 text-rose-600';
+        fb.textContent = 'Chưa đúng rồi, thử lại nhé!';
+      }
+    }
+
+    function revealCWRow() {
+      playTone('click');
+      state.cwSolved[state.cwActive] = true;
+      renderCW();
+      const row = cwData[state.cwActive];
+      document.getElementById('cwLenLabel').textContent = `${row.word.length} chữ cái`;
+      document.getElementById('cwClueText').textContent = row.clue;
+      const fb = document.getElementById('cwFeedback');
+      fb.classList.remove('hidden');
+      fb.className = 'font-black text-sm pt-1 text-amber-800';
+      fb.textContent = `Đã mở hàng ${state.cwActive + 1}: ${row.display}`;
+    }
+
+    function openKeyModal() {
+      playTone('click');
+      document.getElementById('keyInput').value = '';
+      document.getElementById('keyFeedback').classList.add('hidden');
+      document.getElementById('keyModal').classList.remove('hidden');
+    }
+
+    function closeKeyModal() {
+      playTone('click');
+      document.getElementById('keyModal').classList.add('hidden');
+    }
+
+    function checkKeyword() {
+      const val = norm(document.getElementById('keyInput').value.trim());
+      const fb = document.getElementById('keyFeedback');
+      if (!val) return;
+      fb.classList.remove('hidden');
+      if (val === 'lachan') {
+        playTone('win');
+        if (!state.cwKeySolved) { state.cwKeySolved = true; addScore(30); }
+        cwData.forEach((row, i) => {
+          state.cwSolved[i] = true;
+          if (state.cwActive === i) {
+            document.getElementById('cwLenLabel').textContent = `${row.word.length} chữ cái`;
+            document.getElementById('cwClueText').textContent = row.clue;
+          }
+        });
+        renderCW();
+        fb.className = 'font-black text-sm text-teal-700';
+        fb.textContent = `Xuất sắc! Từ khóa dọc là: LÁ CHẮN (+30đ Đội ${state.activeTeam === 1 ? 'Xanh' : 'Đỏ'})`;
+        launchConfetti();
+      } else {
+        playTone('no');
+        fb.className = 'font-black text-sm text-rose-600';
+        fb.textContent = 'Chưa đúng rồi, thử mở thêm hàng ngang nhé!';
+      }
+    }
+
+    function revealKeyword() {
+      playTone('click');
+      state.cwKeySolved = true;
+      renderCW();
+      const fb = document.getElementById('keyFeedback');
+      fb.classList.remove('hidden');
+      fb.className = 'font-black text-sm text-amber-800';
+      fb.textContent = 'Từ khóa dọc là: LÁ CHẮN';
+      launchConfetti();
+    }
+
+    function renderR3() {
+      state.r3Answered = false;
+      const item = r3Data[state.r3Idx];
+      document.getElementById('r3StepBadge').textContent = `Câu ${state.r3Idx + 1} / ${r3Data.length}`;
+      setProgress(50 + Math.round(((state.r3Idx + 1) / r3Data.length) * 25));
+      resetTimer(20);
+      document.getElementById('r3Question').textContent = item.q;
+      document.getElementById('r3Feedback').classList.add('hidden');
+      document.getElementById('r3NextBtn').classList.add('hidden');
+      const colors = ['btn-coral', 'btn-sky', 'btn-sun', 'btn-teal'];
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('r3Options').innerHTML = item.options.map((opt, idx) => `
+        <button id="r3Opt-${idx}" onclick="pickR3(${idx})" class="btn-3d ${colors[idx]} rounded-3xl p-4 sm:p-5 text-left font-extrabold text-base sm:text-lg flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-white/30 flex items-center justify-center font-black shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function pickR3(idx) {
+      if (state.r3Answered) return;
+      state.r3Answered = true;
+      const item = r3Data[state.r3Idx];
+      const ok = idx === item.correct;
+      item.options.forEach((_, i) => {
+        const btn = document.getElementById(`r3Opt-${i}`);
+        btn.disabled = true;
+        if (i !== item.correct && i !== idx) btn.style.opacity = '0.45';
+      });
+      const fb = document.getElementById('r3Feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        playTone('ok');
+        addScore(10);
+        fb.className = 'rounded-2xl px-5 py-3.5 text-center font-extrabold text-sm sm:text-base bg-teal-100 text-teal-800 border-2 border-teal-300';
+        fb.textContent = `Đúng rồi (+10đ Đội ${state.activeTeam === 1 ? 'Xanh' : 'Đỏ'})! ${item.explain}`;
+      } else {
+        playTone('no');
+        fb.className = 'rounded-2xl px-5 py-3.5 text-center font-extrabold text-sm sm:text-base bg-rose-100 text-rose-700 border-2 border-rose-300';
+        fb.textContent = `Chưa đúng! ${item.explain}`;
+      }
+      const nextBtn = document.getElementById('r3NextBtn');
+      nextBtn.textContent = state.r3Idx < r3Data.length - 1 ? 'Câu tiếp theo ➜' : 'Random Chỗ Ngồi 🎲';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextR3() {
+      if (state.r3Idx < r3Data.length - 1) { playTone('click'); state.r3Idx++; renderR3(); }
+      else { launchConfetti(); openRandomSeat(); }
+    }
+
+    function getEffectiveLoserTeam() {
+      if (state.loserMode === 1 || state.loserMode === 2) return state.loserMode;
+      if (state.scores[1] < state.scores[2]) return 1;
+      if (state.scores[2] < state.scores[1]) return 2;
+      return 2;
+    }
+
+    function setLoserMode(mode) {
+      if (state.seatSpinning) return;
+      state.loserMode = mode;
+      playTone('click');
+      state.pickedSeat = null;
+      document.getElementById('pickedSeatLabel').textContent = 'Chưa quay chỗ ngồi';
+      renderSeatGrids();
+      updateSeatHeader();
+    }
+
+    function updateSeatHeader() {
+      document.getElementById('side1Badge').textContent = `${state.scores[1]}đ`;
+      document.getElementById('side2Badge').textContent = `${state.scores[2]}đ`;
+
+      const autoBtn = document.getElementById('loserAutoBtn');
+      const t1Btn = document.getElementById('loserTeam1Btn');
+      const t2Btn = document.getElementById('loserTeam2Btn');
+      if (autoBtn && t1Btn && t2Btn) {
+        autoBtn.className = `btn-3d ${state.loserMode === 'auto' ? 'btn-sun' : 'btn-white'} rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-black`;
+        t1Btn.className = `btn-3d ${state.loserMode === 1 ? 'btn-sky' : 'btn-white'} rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-black`;
+        t2Btn.className = `btn-3d ${state.loserMode === 2 ? 'btn-coral' : 'btn-white'} rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-black`;
+      }
+
+      const loser = getEffectiveLoserTeam();
+      const s1 = document.getElementById('side1Card');
+      const s2 = document.getElementById('side2Card');
+      if (s1 && s2) {
+        s1.classList.toggle('ring-4', loser === 1);
+        s1.classList.toggle('ring-sky-400', loser === 1);
+        s2.classList.toggle('ring-4', loser === 2);
+        s2.classList.toggle('ring-rose-400', loser === 2);
+      }
+    }
+
+    function renderSeatGrids() {
+      const loser = getEffectiveLoserTeam();
+      [1, 2].forEach(team => {
+        const container = document.getElementById(`seatGrid${team}`);
+        if (!container) return;
+        let html = '';
+        for (let r = 1; r <= SEAT_ROWS; r++) {
+          let rowCells = '';
+          for (let c = 1; c <= SEAT_COLS; c++) {
+            const isPicked = state.pickedSeat && state.pickedSeat.team === team && state.pickedSeat.row === r && state.pickedSeat.col === c;
+            const pickedClass = isPicked ? (team === 1 ? 'seat-picked-blue' : 'seat-picked-red') : 'bg-white border-slate-200 text-slate-700';
+            rowCells += `<div id="seat-${team}-${r}-${c}" class="seat-cell border-2 rounded-xl py-2 text-center text-xs sm:text-sm font-black ${pickedClass}">${c}</div>`;
+          }
+          html += `
+            <div class="grid grid-cols-[2.5rem_repeat(4,minmax(0,1fr))] gap-1.5 items-center">
+              <div class="text-[11px] sm:text-xs font-black text-center rounded-lg py-1.5 ${team === 1 ? 'bg-sky-200/80 text-sky-900' : 'bg-rose-200/80 text-rose-900'}">${r}</div>
+              ${rowCells}
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+        container.classList.toggle('opacity-55', team !== loser && !state.pickedSeat);
+      });
+    }
+
+    function clearSeatHighlights() {
+      document.querySelectorAll('.seat-cell').forEach(el => {
+        el.classList.remove('seat-rolling', 'seat-picked-blue', 'seat-picked-red');
+      });
+    }
+
+    function spinRandomSeat() {
+      if (state.seatSpinning) return;
+      state.seatSpinning = true;
+      const btn = document.getElementById('randomSeatBtn');
+      btn.disabled = true;
+
+      const loser = getEffectiveLoserTeam();
+      const seats = [];
+      for (let r = 1; r <= SEAT_ROWS; r++) {
+        for (let c = 1; c <= SEAT_COLS; c++) {
+          seats.push({ team: loser, row: r, col: c });
+        }
+      }
+
+      clearSeatHighlights();
+      renderSeatGrids();
+      updateSeatHeader();
+
+      let step = 0;
+      const totalSteps = 22;
+      let prevEl = null;
+
+      const tick = () => {
+        if (prevEl) prevEl.classList.remove('seat-rolling');
+        const pick = seats[Math.floor(Math.random() * seats.length)];
+        const el = document.getElementById(`seat-${pick.team}-${pick.row}-${pick.col}`);
+        if (el) {
+          el.classList.add('seat-rolling');
+          prevEl = el;
+        }
+        playTone('click');
+        step++;
+
+        if (step < totalSteps) {
+          const delay = 65 + step * 14;
+          setTimeout(tick, delay);
+        } else {
+          if (prevEl) prevEl.classList.remove('seat-rolling');
+          state.pickedSeat = pick;
+          renderSeatGrids();
+          const teamName = pick.team === 1 ? '🔵 Đội A' : '🔴 Đội B';
+          document.getElementById('pickedSeatLabel').textContent = `${teamName} — Dãy ${pick.row} • Bàn ${pick.col}`;
+          playTone('win');
+          launchConfetti();
+          state.seatSpinning = false;
+          btn.disabled = false;
+        }
+      };
+
+      tick();
+    }
+
+    function finishGame() {
+      const b = state.scores[1];
+      const r = state.scores[2];
+      document.getElementById('finalScoreBlue').textContent = b;
+      document.getElementById('finalScoreRed').textContent = r;
+      const w = document.getElementById('winnerText');
+      if (b > r) w.textContent = 'Chúc mừng 🔵 Đội Xanh giành chiến thắng!';
+      else if (r > b) w.textContent = 'Chúc mừng 🔴 Đội Đỏ giành chiến thắng!';
+      else w.textContent = 'Hai đội hòa nhau! Cả hai đều thật xuất sắc!';
+      showScreen('screen-end');
+      playTone('win');
+      launchConfetti();
+    }
+
+    function resetAllGame() {
+      state.scores = { 1: 0, 2: 0 };
+      state.activeTeam = 1;
+      state.r1Idx = 0;
+      state.cwActive = 0;
+      state.cwSolved = {};
+      state.cwKeySolved = false;
+      state.r3Idx = 0;
+      state.loserMode = 'auto';
+      state.pickedSeat = null;
+      document.getElementById('scoreBlue').textContent = '0';
+      document.getElementById('scoreRed').textContent = '0';
+      document.getElementById('pickedSeatLabel').textContent = 'Chưa quay chỗ ngồi';
+      selectTeam(1);
+      startRound(1);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#FF6B6B', '#14B8A6', '#38BDF8', '#FBBF24', '#A78BFA'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 5,
+        vy: 3 + Math.random() * 4,
+        vx: -2 + Math.random() * 4,
+        rot: Math.random() * Math.PI,
+        vrot: -0.12 + Math.random() * 0.24,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 170) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
